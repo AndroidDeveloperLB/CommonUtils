@@ -1,16 +1,22 @@
+import com.android.build.api.dsl.LibraryExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.kotlin.dsl.configure
 
 plugins {
     id("com.android.library")
     id("maven-publish")
 }
 
-android {
+configure<LibraryExtension> {
     namespace = "com.lb.common_utils"
-    compileSdk = 37
-
+//    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig {
         minSdk = 24
         consumerProguardFiles("consumer-rules.pro")

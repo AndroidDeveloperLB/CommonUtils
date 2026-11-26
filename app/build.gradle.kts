@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.ApplicationExtension
+import org.gradle.kotlin.dsl.configure
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
@@ -5,9 +7,13 @@ plugins {
     id("com.android.application")
 }
 
-android {
+configure<ApplicationExtension>  {
     namespace = "com.lb.common_utils.sample"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.lb.commonutils.sample"
